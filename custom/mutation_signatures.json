@@ -1,0 +1,249 @@
+{
+    "schema_version": 4,
+    "exact": {
+        "1088:#555F63|1088:#5C696F": {
+            "c": 2,
+            "m": "Sleet",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Sleet": 2
+            }
+        },
+        "1088:#6E7E8F|1088:#7E8CB6": {
+            "c": 2,
+            "m": "Sleet",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Sleet": 2
+            }
+        },
+        "1088:#C88717|1088:#FAB949": {
+            "c": 3,
+            "m": "Midas",
+            "seeded": false,
+            "total": 3,
+            "votes": {
+                "Midas": 3
+            }
+        },
+        "1088:#C88717|288:#C88717": {
+            "c": 9,
+            "m": "Midas",
+            "seeded": false,
+            "total": 10,
+            "votes": {
+                "Frozen": 1,
+                "Midas": 9
+            }
+        },
+        "1088:#EAA939|1088:#ECAB3B": {
+            "c": 2,
+            "m": "Midas",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Midas": 2
+            }
+        },
+        "1088:#FFBF2B": {
+            "c": 8,
+            "m": "Golden",
+            "seeded": false,
+            "total": 8,
+            "votes": {
+                "Golden": 8
+            }
+        },
+        "1088:#FFBF2B|288:#FFBF2B": {
+            "c": 30,
+            "m": "Golden",
+            "seeded": false,
+            "total": 30,
+            "votes": {
+                "Golden": 30
+            }
+        },
+        "1392:#000000|2309:#2A2A2A": {
+            "c": 2,
+            "m": "Darkened",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Darkened": 2
+            }
+        },
+        "1536:#3B464D": {
+            "c": 3,
+            "m": "Blighted",
+            "seeded": false,
+            "total": 3,
+            "votes": {
+                "Blighted": 3
+            }
+        },
+        "1536:#3B464D|288:#5A415F": {
+            "c": 2,
+            "m": "Blighted",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Blighted": 2
+            }
+        },
+        "1568:#000000|288:#000000": {
+            "c": 14,
+            "m": "Electric Shock",
+            "seeded": false,
+            "total": 14,
+            "votes": {
+                "Electric Shock": 14
+            }
+        },
+        "1568:#E53232": {
+            "c": 4,
+            "m": "Ember",
+            "seeded": false,
+            "total": 4,
+            "votes": {
+                "Ember": 4
+            }
+        },
+        "1568:#E53232|1568:#FF9008": {
+            "c": 92,
+            "m": "Ember",
+            "seeded": true,
+            "total": 92,
+            "votes": {
+                "Ember": 92
+            }
+        },
+        "1568:#FFAA00|784:#212158": {
+            "c": 29,
+            "m": "Cracked",
+            "seeded": true,
+            "total": 29,
+            "votes": {
+                "Cracked": 29
+            }
+        },
+        "2305:#AFAFAF|2305:#C5DBFF": {
+            "c": 3,
+            "m": "Fabricated",
+            "seeded": false,
+            "total": 3,
+            "votes": {
+                "Fabricated": 3
+            }
+        },
+        "288:#000000": {
+            "c": 7,
+            "m": "Electric Shock",
+            "seeded": false,
+            "total": 7,
+            "votes": {
+                "Electric Shock": 7
+            }
+        },
+        "288:#453D51": {
+            "c": 3,
+            "m": "Blighted",
+            "seeded": false,
+            "total": 3,
+            "votes": {
+                "Blighted": 3
+            }
+        },
+        "288:#6F6F78": {
+            "c": 2,
+            "m": "Silver",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Silver": 2
+            }
+        },
+        "288:#802109": {
+            "c": 2,
+            "m": "Ignited",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Ignited": 2
+            }
+        },
+        "288:#B89C72": {
+            "c": 2,
+            "m": "Harmonized",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Harmonized": 2
+            }
+        },
+        "288:#B89D72": {
+            "c": 2,
+            "m": "Harmonized",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Harmonized": 2
+            }
+        },
+        "288:#E53232|288:#FF9008": {
+            "c": 6,
+            "m": "Ember",
+            "seeded": false,
+            "total": 6,
+            "votes": {
+                "Ember": 6
+            }
+        },
+        "288:#FA6E24": {
+            "c": 2,
+            "m": "Ignited",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Ignited": 2
+            }
+        },
+        "512:#2B2428|512:#372E33": {
+            "c": 2,
+            "m": "Decayed",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Decayed": 2
+            }
+        },
+        "512:#312E37|512:#372E33": {
+            "c": 3,
+            "m": "Decayed",
+            "seeded": false,
+            "total": 3,
+            "votes": {
+                "Decayed": 3
+            }
+        },
+        "512:#EFEFEF|512:#F0F0F0": {
+            "c": 2,
+            "m": "Albino",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Albino": 2
+            }
+        },
+        "896:#1A171B|896:#1D1224": {
+            "c": 2,
+            "m": "Plagued",
+            "seeded": false,
+            "total": 2,
+            "votes": {
+                "Plagued": 2
+            }
+        }
+    }
+}

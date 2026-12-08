@@ -1,0 +1,1558 @@
+﻿{
+  "source": "https://fischipedia.org/wiki/Mutations",
+  "count": 388,
+  "mutations": [
+    {
+      "n": "Poseidon's Infliction",
+      "c": "#3278dc"
+    },
+    {
+      "n": "Bellona's Infliction",
+      "c": "#c83232"
+    },
+    {
+      "n": "Apollo's Infliction",
+      "c": "#ffc832"
+    },
+    {
+      "n": "Olympian Infliction",
+      "c": "#dcc8ff"
+    },
+    {
+      "n": "Poseidon's Blessing",
+      "c": "#3ee5ff"
+    },
+    {
+      "n": "Mission Specialist",
+      "c": "#ff5500"
+    },
+    {
+      "n": "Hades' Infliction",
+      "c": "#642896"
+    },
+    {
+      "n": "Zeus's Infliction",
+      "c": "#ffff64"
+    },
+    {
+      "n": "Dutchman's Curse",
+      "c": "#2ac187"
+    },
+    {
+      "n": "Kaito's Blessing",
+      "c": "#d65942"
+    },
+    {
+      "n": "Birthday Candle",
+      "c": "#ffecb3"
+    },
+    {
+      "n": "King's Blessing",
+      "c": "#ffff7f"
+    },
+    {
+      "n": "Nico's Nyantics",
+      "c": "#ebb8ff"
+    },
+    {
+      "n": "Rainbow Cluster",
+      "c": "#ff93c2"
+    },
+    {
+      "n": "Bellona's Fury",
+      "c": "#ff7552"
+    },
+    {
+      "n": "Bioluminescent",
+      "c": "#254a1f"
+    },
+    {
+      "n": "Electric Shock",
+      "c": "#8a16dd"
+    },
+    {
+      "n": "Feeding Frenzy",
+      "c": "#a62727"
+    },
+    {
+      "n": "Paleontologist",
+      "c": "#aa0000"
+    },
+    {
+      "n": "Tentacle Surge",
+      "c": "#aaaaff"
+    },
+    {
+      "n": "Abaia's Spite",
+      "c": "#406e3f"
+    },
+    {
+      "n": "Ashen Fortune",
+      "c": "#ffaa00"
+    },
+    {
+      "n": "Forest Spirit",
+      "c": "#4ad040"
+    },
+    {
+      "n": "Fruit-Crowned",
+      "c": "#ff6c80"
+    },
+    {
+      "n": "Idol's Spirit",
+      "c": "#a990e6"
+    },
+    {
+      "n": "Mother Nature",
+      "c": "#aaaaff"
+    },
+    {
+      "n": "Siren's Spite",
+      "c": "#b00000"
+    },
+    {
+      "n": "Colossal Ink",
+      "c": "#ddf1ff"
+    },
+    {
+      "n": "Crimsonwrath",
+      "c": "#d01313"
+    },
+    {
+      "n": "Cursed Touch",
+      "c": "#00ff00"
+    },
+    {
+      "n": "Hades' Curse",
+      "c": "#6cffce"
+    },
+    {
+      "n": "Jack's Curse",
+      "c": "#c24a21"
+    },
+    {
+      "n": "Ocean's Apex",
+      "c": "#4facfe"
+    },
+    {
+      "n": "Ocean's Ruin",
+      "c": "#270d0d"
+    },
+    {
+      "n": "Otherworldly",
+      "c": "#7a5ccc"
+    },
+    {
+      "n": "Reality-Torn",
+      "c": "#78ffeb"
+    },
+    {
+      "n": "Sand Castled",
+      "c": "#e8c998"
+    },
+    {
+      "n": "Super-Tanned",
+      "c": "#3e120c"
+    },
+    {
+      "n": "Zeus's Storm",
+      "c": "#ffee33"
+    },
+    {
+      "n": "Chlorowoken",
+      "c": "#52ff46"
+    },
+    {
+      "n": "Counterfeit",
+      "c": "#6d6d6d"
+    },
+    {
+      "n": "Crystalized",
+      "c": "#ff7214"
+    },
+    {
+      "n": "Crystalline",
+      "c": "#ff0000"
+    },
+    {
+      "n": "Electrified",
+      "c": "#fff563"
+    },
+    {
+      "n": "Frostbitten",
+      "c": "#99b8ff"
+    },
+    {
+      "n": "Gingerbread",
+      "c": "#8c462b"
+    },
+    {
+      "n": "Golden Part",
+      "c": "#ffbd22"
+    },
+    {
+      "n": "Jingle Bell",
+      "c": "#ffd966"
+    },
+    {
+      "n": "Luminescent",
+      "c": "#52e2ff"
+    },
+    {
+      "n": "Marshmallow",
+      "c": "#fbf6ff"
+    },
+    {
+      "n": "Moon-Kissed",
+      "c": "#7de1ff"
+    },
+    {
+      "n": "Purgatorial",
+      "c": "#c43a26"
+    },
+    {
+      "n": "Revitalized",
+      "c": "#a4ffaa"
+    },
+    {
+      "n": "Singularity",
+      "c": "#720391"
+    },
+    {
+      "n": "Soultouched",
+      "c": "#a7ffd6"
+    },
+    {
+      "n": "Suppression",
+      "c": "#9692be"
+    },
+    {
+      "n": "Tidal Surge",
+      "c": "#52b4ff"
+    },
+    {
+      "n": "Translucent",
+      "c": "#87ffbf"
+    },
+    {
+      "n": "Upside-Down",
+      "c": "#cfc3b2"
+    },
+    {
+      "n": "xperimental",
+      "c": "#ebebeb"
+    },
+    {
+      "n": "Beach Ball",
+      "c": "#ff595e"
+    },
+    {
+      "n": "Blackwater",
+      "c": "#162126"
+    },
+    {
+      "n": "Brown Wood",
+      "c": "#8f6039"
+    },
+    {
+      "n": "Contraband",
+      "c": "#b62929"
+    },
+    {
+      "n": "Creamsicle",
+      "c": "#ffaa5c"
+    },
+    {
+      "n": "Distraught",
+      "c": "#0f0f0f"
+    },
+    {
+      "n": "Doomsekkar",
+      "c": "#7500c8"
+    },
+    {
+      "n": "Emberflame",
+      "c": "#ffaa00"
+    },
+    {
+      "n": "Entrenched",
+      "c": "#28314a"
+    },
+    {
+      "n": "Fabricated",
+      "c": "#ffcdcd"
+    },
+    {
+      "n": "Fluttering",
+      "c": "#d8d8d8"
+    },
+    {
+      "n": "Fossilized",
+      "c": "#d0b5ff"
+    },
+    {
+      "n": "Fragmented",
+      "c": "#49ffd2"
+    },
+    {
+      "n": "Green Leaf",
+      "c": "#55aa00"
+    },
+    {
+      "n": "Guiltbound",
+      "c": "#586452"
+    },
+    {
+      "n": "Harmonized",
+      "c": "#b2caff"
+    },
+    {
+      "n": "Heartburst",
+      "c": "#ff00ae"
+    },
+    {
+      "n": "Lovestruck",
+      "c": "#ea00ff"
+    },
+    {
+      "n": "Lucky Gold",
+      "c": "#9fff39"
+    },
+    {
+      "n": "Mesmerized",
+      "c": "#ffe603"
+    },
+    {
+      "n": "Myriapodic",
+      "c": "#5c5c5c"
+    },
+    {
+      "n": "Omniscient",
+      "c": "#b8a6ff"
+    },
+    {
+      "n": "Paranormal",
+      "c": "#7c93ca"
+    },
+    {
+      "n": "Peppermint",
+      "c": "#ff4949"
+    },
+    {
+      "n": "Permafrost",
+      "c": "#406083"
+    },
+    {
+      "n": "Sanctified",
+      "c": "#ffce80"
+    },
+    {
+      "n": "Sandstormy",
+      "c": "#ffdbbb"
+    },
+    {
+      "n": "Seamphonic",
+      "c": "#ffb6d8"
+    },
+    {
+      "n": "Solarblaze",
+      "c": "#ff6a00"
+    },
+    {
+      "n": "Strawberry",
+      "c": "#ff6f95"
+    },
+    {
+      "n": "Supersonic",
+      "c": "#ffabab"
+    },
+    {
+      "n": "Unsellable",
+      "c": "#ff4c4c"
+    },
+    {
+      "n": "Veilfallen",
+      "c": "#44445e"
+    },
+    {
+      "n": "Anomalous",
+      "c": "#ff2b2b"
+    },
+    {
+      "n": "Atlantean",
+      "c": "#229995"
+    },
+    {
+      "n": "Blossomed",
+      "c": "#a0ff23"
+    },
+    {
+      "n": "Blue Moon",
+      "c": "#4e95ff"
+    },
+    {
+      "n": "Blueberry",
+      "c": "#4a74ff"
+    },
+    {
+      "n": "Bubblegum",
+      "c": "#ff63d0"
+    },
+    {
+      "n": "Celestial",
+      "c": "#ffe26c"
+    },
+    {
+      "n": "Chocolate",
+      "c": "#6c4d41"
+    },
+    {
+      "n": "Clockwork",
+      "c": "#ffce80"
+    },
+    {
+      "n": "Darkheart",
+      "c": "#000000"
+    },
+    {
+      "n": "Despotism",
+      "c": "#808290"
+    },
+    {
+      "n": "Forgotten",
+      "c": "#040303"
+    },
+    {
+      "n": "Frightful",
+      "c": "#7b68a5"
+    },
+    {
+      "n": "Frostbite",
+      "c": "#a4e4ff"
+    },
+    {
+      "n": "Frostnova",
+      "c": "#6a97ff"
+    },
+    {
+      "n": "Lightened",
+      "c": "#fff8af"
+    },
+    {
+      "n": "Lightning",
+      "c": "#e5b700"
+    },
+    {
+      "n": "Monstrous",
+      "c": "#393746"
+    },
+    {
+      "n": "New Years",
+      "c": "#fffb95"
+    },
+    {
+      "n": "Nightmare",
+      "c": "#1d49c1"
+    },
+    {
+      "n": "Nocturnal",
+      "c": "#141414"
+    },
+    {
+      "n": "Northstar",
+      "c": "#12110e"
+    },
+    {
+      "n": "Nullified",
+      "c": "#5eff42"
+    },
+    {
+      "n": "Oppressed",
+      "c": "#7ea0de"
+    },
+    {
+      "n": "Patriotic",
+      "c": "#0000ff"
+    },
+    {
+      "n": "Petrified",
+      "c": "#8c8880"
+    },
+    {
+      "n": "Pirouette",
+      "c": "#ffb6d5"
+    },
+    {
+      "n": "Prismatic",
+      "c": "#a087cb"
+    },
+    {
+      "n": "Refracted",
+      "c": "#5ad0fd"
+    },
+    {
+      "n": "Scavenged",
+      "c": "#decca7"
+    },
+    {
+      "n": "Sovereign",
+      "c": "#ada6ff"
+    },
+    {
+      "n": "Starshell",
+      "c": "#ffe082"
+    },
+    {
+      "n": "Thalassic",
+      "c": "#31277c"
+    },
+    {
+      "n": "Tormented",
+      "c": "#221b1b"
+    },
+    {
+      "n": "Ascended",
+      "c": "#cbe6ff"
+    },
+    {
+      "n": "Astraeus",
+      "c": "#ffaa00"
+    },
+    {
+      "n": "Aurelian",
+      "c": "#902707"
+    },
+    {
+      "n": "Aureolin",
+      "c": "#dc9a01"
+    },
+    {
+      "n": "Aurulent",
+      "c": "#a25c06"
+    },
+    {
+      "n": "Barnacle",
+      "c": "#848400"
+    },
+    {
+      "n": "Birthday",
+      "c": "#dabc91"
+    },
+    {
+      "n": "Blighted",
+      "c": "#6a50cf"
+    },
+    {
+      "n": "Darkened",
+      "c": "#3a3d3e"
+    },
+    {
+      "n": "Darkness",
+      "c": "#303025"
+    },
+    {
+      "n": "Departed",
+      "c": "#191919"
+    },
+    {
+      "n": "Doomsday",
+      "c": "#ff5f00"
+    },
+    {
+      "n": "Dreaming",
+      "c": "#dec1ff"
+    },
+    {
+      "n": "Eldritch",
+      "c": "#401a68"
+    },
+    {
+      "n": "Electric",
+      "c": "#fff563"
+    },
+    {
+      "n": "Embraced",
+      "c": "#ffe3c6"
+    },
+    {
+      "n": "Empyrean",
+      "c": "#73deff"
+    },
+    {
+      "n": "Exploded",
+      "c": "#373e5d"
+    },
+    {
+      "n": "Fabulous",
+      "c": "#df95ff"
+    },
+    {
+      "n": "Firework",
+      "c": "#877eff"
+    },
+    {
+      "n": "Galactic",
+      "c": "#cfb66a"
+    },
+    {
+      "n": "Gemstone",
+      "c": "#a700ef"
+    },
+    {
+      "n": "Gleebous",
+      "c": "#a9ff62"
+    },
+    {
+      "n": "Gravitas",
+      "c": "#bf92ff"
+    },
+    {
+      "n": "Heavenly",
+      "c": "#fff8c5"
+    },
+    {
+      "n": "Infernal",
+      "c": "#ff2c02"
+    },
+    {
+      "n": "Lavender",
+      "c": "#d8bcff"
+    },
+    {
+      "n": "Luminous",
+      "c": "#1c204a"
+    },
+    {
+      "n": "Lustrous",
+      "c": "#ffe893"
+    },
+    {
+      "n": "Mastered",
+      "c": "#5465ff"
+    },
+    {
+      "n": "Mythical",
+      "c": "#ff5294"
+    },
+    {
+      "n": "Necrotic",
+      "c": "#503838"
+    },
+    {
+      "n": "Negative",
+      "c": "#7567e2"
+    },
+    {
+      "n": "Oblivion",
+      "c": "#ff522f"
+    },
+    {
+      "n": "Obsidian",
+      "c": "#321c3b"
+    },
+    {
+      "n": "Olympian",
+      "c": "#50433b"
+    },
+    {
+      "n": "Paradise",
+      "c": "#ff8e5a"
+    },
+    {
+      "n": "Photical",
+      "c": "#ff007b"
+    },
+    {
+      "n": "Poisoned",
+      "c": "#674991"
+    },
+    {
+      "n": "Popsicle",
+      "c": "#00c8ff"
+    },
+    {
+      "n": "Prismize",
+      "c": "#29003e"
+    },
+    {
+      "n": "Purified",
+      "c": "#6eff78"
+    },
+    {
+      "n": "Rhythmic",
+      "c": "#38ffb6"
+    },
+    {
+      "n": "Rockstar",
+      "c": "#bc2323"
+    },
+    {
+      "n": "Sacratus",
+      "c": "#6b8eff"
+    },
+    {
+      "n": "Sanguine",
+      "c": "#4a0808"
+    },
+    {
+      "n": "Scorched",
+      "c": "#471e11"
+    },
+    {
+      "n": "Seasonal",
+      "c": "#e12525"
+    },
+    {
+      "n": "Shrouded",
+      "c": "#364335"
+    },
+    {
+      "n": "Sinister",
+      "c": "#c8582c"
+    },
+    {
+      "n": "Skeletal",
+      "c": "#ffc053"
+    },
+    {
+      "n": "Skrunkly",
+      "c": "#b0aa93"
+    },
+    {
+      "n": "Soulless",
+      "c": "#9253c5"
+    },
+    {
+      "n": "Soultorn",
+      "c": "#38ffb6"
+    },
+    {
+      "n": "Spectral",
+      "c": "#5c3b79"
+    },
+    {
+      "n": "Splashed",
+      "c": "#74c9ff"
+    },
+    {
+      "n": "Squalled",
+      "c": "#4c6a8c"
+    },
+    {
+      "n": "Stardust",
+      "c": "#0022ff"
+    },
+    {
+      "n": "Stitched",
+      "c": "#786470"
+    },
+    {
+      "n": "Subspace",
+      "c": "#ff00c8"
+    },
+    {
+      "n": "Thankful",
+      "c": "#7a421c"
+    },
+    {
+      "n": "Titanium",
+      "c": "#606876"
+    },
+    {
+      "n": "Tropical",
+      "c": "#5adc3c"
+    },
+    {
+      "n": "Unstable",
+      "c": "#78ffeb"
+    },
+    {
+      "n": "Venomous",
+      "c": "#815ab1"
+    },
+    {
+      "n": "Withered",
+      "c": "#2b211e"
+    },
+    {
+      "n": "Abyssal",
+      "c": "#0c0fd4"
+    },
+    {
+      "n": "Aureate",
+      "c": "#8c3e07"
+    },
+    {
+      "n": "Awesome",
+      "c": "#ff0000"
+    },
+    {
+      "n": "Bathyal",
+      "c": "#5dcbf3"
+    },
+    {
+      "n": "Beached",
+      "c": "#ffcc7b"
+    },
+    {
+      "n": "Blarney",
+      "c": "#389f13"
+    },
+    {
+      "n": "Blessed",
+      "c": "#f9ffd3"
+    },
+    {
+      "n": "Botanic",
+      "c": "#91ff80"
+    },
+    {
+      "n": "Breezed",
+      "c": "#f7ffa4"
+    },
+    {
+      "n": "Brother",
+      "c": "#00fbff"
+    },
+    {
+      "n": "Chaotic",
+      "c": "#141316"
+    },
+    {
+      "n": "Charred",
+      "c": "#4c4c4c"
+    },
+    {
+      "n": "Chilled",
+      "c": "#ace8e8"
+    },
+    {
+      "n": "Cracked",
+      "c": "#240036"
+    },
+    {
+      "n": "Cragged",
+      "c": "#383143"
+    },
+    {
+      "n": "Crimson",
+      "c": "#912222"
+    },
+    {
+      "n": "Decayed",
+      "c": "#3f3b4b"
+    },
+    {
+      "n": "Diurnal",
+      "c": "#7a7a7a"
+    },
+    {
+      "n": "Festive",
+      "c": "#ff7c7c"
+    },
+    {
+      "n": "Floatie",
+      "c": "#ff8ac4"
+    },
+    {
+      "n": "Fortune",
+      "c": "#ffcc00"
+    },
+    {
+      "n": "Ghastly",
+      "c": "#61ff5e"
+    },
+    {
+      "n": "Glacial",
+      "c": "#d8fffe"
+    },
+    {
+      "n": "Glyphed",
+      "c": "#6d878f"
+    },
+    {
+      "n": "Haunted",
+      "c": "#90583c"
+    },
+    {
+      "n": "Igneous",
+      "c": "#ff6600"
+    },
+    {
+      "n": "Ignited",
+      "c": "#ff7327"
+    },
+    {
+      "n": "Jack-o'",
+      "c": "#ff4000"
+    },
+    {
+      "n": "Jackpot",
+      "c": "#4bff6f"
+    },
+    {
+      "n": "Levitas",
+      "c": "#b5c0ff"
+    },
+    {
+      "n": "Liberty",
+      "c": "#ff0000"
+    },
+    {
+      "n": "Lobster",
+      "c": "#ff3c2a"
+    },
+    {
+      "n": "Madness",
+      "c": "#868484"
+    },
+    {
+      "n": "Magical",
+      "c": "#c30eff"
+    },
+    {
+      "n": "Mourned",
+      "c": "#0a1427"
+    },
+    {
+      "n": "Noxious",
+      "c": "#9425d9"
+    },
+    {
+      "n": "Nuclear",
+      "c": "#00ff00"
+    },
+    {
+      "n": "Pancake",
+      "c": "#f1ffde"
+    },
+    {
+      "n": "Phantom",
+      "c": "#1a1f26"
+    },
+    {
+      "n": "Plagued",
+      "c": "#201b34"
+    },
+    {
+      "n": "Pumpkin",
+      "c": "#de5100"
+    },
+    {
+      "n": "Puritas",
+      "c": "#acddef"
+    },
+    {
+      "n": "Radiant",
+      "c": "#b0ae93"
+    },
+    {
+      "n": "Rainbow",
+      "c": "#ff9eea"
+    },
+    {
+      "n": "Refined",
+      "c": "#ff5500"
+    },
+    {
+      "n": "Requies",
+      "c": "#28cf89"
+    },
+    {
+      "n": "Rotting",
+      "c": "#564f37"
+    },
+    {
+      "n": "Scalded",
+      "c": "#e3e3e3"
+    },
+    {
+      "n": "Sludged",
+      "c": "#5e3174"
+    },
+    {
+      "n": "Studded",
+      "c": "#a3a2a5"
+    },
+    {
+      "n": "Surreal",
+      "c": "#d6d6d6"
+    },
+    {
+      "n": "Tainted",
+      "c": "#a85cff"
+    },
+    {
+      "n": "Tryhard",
+      "c": "#d80000"
+    },
+    {
+      "n": "Unlucky",
+      "c": "#222222"
+    },
+    {
+      "n": "Verdant",
+      "c": "#49dd0a"
+    },
+    {
+      "n": "Vitalic",
+      "c": "#74ffa0"
+    },
+    {
+      "n": "Acidic",
+      "c": "#00e708"
+    },
+    {
+      "n": "Aether",
+      "c": "#89daff"
+    },
+    {
+      "n": "Albino",
+      "c": "#fcfeff"
+    },
+    {
+      "n": "Astral",
+      "c": "#7300ff"
+    },
+    {
+      "n": "Atomic",
+      "c": "#ffff00"
+    },
+    {
+      "n": "Aurora",
+      "c": "#4effd9"
+    },
+    {
+      "n": "Aurous",
+      "c": "#730a0a"
+    },
+    {
+      "n": "Banana",
+      "c": "#fff8a9"
+    },
+    {
+      "n": "Beachy",
+      "c": "#ffd99d"
+    },
+    {
+      "n": "Boglin",
+      "c": "#4a1e48"
+    },
+    {
+      "n": "Boreal",
+      "c": "#362e27"
+    },
+    {
+      "n": "Brined",
+      "c": "#00ff9d"
+    },
+    {
+      "n": "Carrot",
+      "c": "#ffa200"
+    },
+    {
+      "n": "Cement",
+      "c": "#9c9c9c"
+    },
+    {
+      "n": "Clover",
+      "c": "#7bff00"
+    },
+    {
+      "n": "Corvid",
+      "c": "#b061ff"
+    },
+    {
+      "n": "Cosmos",
+      "c": "#68d6ff"
+    },
+    {
+      "n": "Cursed",
+      "c": "#66ff8a"
+    },
+    {
+      "n": "Doomed",
+      "c": "#6e120a"
+    },
+    {
+      "n": "Easter",
+      "c": "#d9b7ff"
+    },
+    {
+      "n": "Energy",
+      "c": "#c1ffdb"
+    },
+    {
+      "n": "Fallen",
+      "c": "#626056"
+    },
+    {
+      "n": "Female",
+      "c": "#ff00ff"
+    },
+    {
+      "n": "Floral",
+      "c": "#f2beff"
+    },
+    {
+      "n": "Flowed",
+      "c": "#38ffb6"
+    },
+    {
+      "n": "Frozen",
+      "c": "#83ffe6"
+    },
+    {
+      "n": "Fungal",
+      "c": "#8aff6a"
+    },
+    {
+      "n": "Galaxy",
+      "c": "#444891"
+    },
+    {
+      "n": "Gifted",
+      "c": "#902323"
+    },
+    {
+      "n": "Glossy",
+      "c": "#92e2ff"
+    },
+    {
+      "n": "Golden",
+      "c": "#ffea00"
+    },
+    {
+      "n": "Greedy",
+      "c": "#ffc226"
+    },
+    {
+      "n": "Honked",
+      "c": "#ffff00"
+    },
+    {
+      "n": "Lovely",
+      "c": "#f1beff"
+    },
+    {
+      "n": "Marrow",
+      "c": "#99724c"
+    },
+    {
+      "n": "Mayhem",
+      "c": "#c5a9a9"
+    },
+    {
+      "n": "Melody",
+      "c": "#ffbe4f"
+    },
+    {
+      "n": "Mosaic",
+      "c": "#fbc1ff"
+    },
+    {
+      "n": "Nebula",
+      "c": "#febef3"
+    },
+    {
+      "n": "Noctic",
+      "c": "#ffffff"
+    },
+    {
+      "n": "Putrid",
+      "c": "#435831"
+    },
+    {
+      "n": "Rewind",
+      "c": "#aa5aff"
+    },
+    {
+      "n": "Rooted",
+      "c": "#2f3a20"
+    },
+    {
+      "n": "Serene",
+      "c": "#00ffe1"
+    },
+    {
+      "n": "Silver",
+      "c": "#ceeeff"
+    },
+    {
+      "n": "Spirit",
+      "c": "#625195"
+    },
+    {
+      "n": "Spooky",
+      "c": "#dc9751"
+    },
+    {
+      "n": "Stormy",
+      "c": "#5e94ff"
+    },
+    {
+      "n": "Summer",
+      "c": "#ffeb7b"
+    },
+    {
+      "n": "Sunken",
+      "c": "#175dff"
+    },
+    {
+      "n": "Sunlit",
+      "c": "#ff9d3a"
+    },
+    {
+      "n": "Tanned",
+      "c": "#a24a34"
+    },
+    {
+      "n": "Webbed",
+      "c": "#ebdcdc"
+    },
+    {
+      "n": "Wicked",
+      "c": "#ffc800"
+    },
+    {
+      "n": "Yellow",
+      "c": "#ffe760"
+    },
+    {
+      "n": "Alien",
+      "c": "#00ff1e"
+    },
+    {
+      "n": "Amber",
+      "c": "#ff7433"
+    },
+    {
+      "n": "Amped",
+      "c": "#eeeeee"
+    },
+    {
+      "n": "Batty",
+      "c": "#211717"
+    },
+    {
+      "n": "Bliss",
+      "c": "#d8a0f9"
+    },
+    {
+      "n": "Bloom",
+      "c": "#55557f"
+    },
+    {
+      "n": "Bouka",
+      "c": "#fff0a2"
+    },
+    {
+      "n": "Bunny",
+      "c": "#f7e4ff"
+    },
+    {
+      "n": "Candy",
+      "c": "#ffb8b9"
+    },
+    {
+      "n": "Coral",
+      "c": "#de9bff"
+    },
+    {
+      "n": "Dirty",
+      "c": "#59473a"
+    },
+    {
+      "n": "Eerie",
+      "c": "#54d372"
+    },
+    {
+      "n": "Ember",
+      "c": "#ffaa00"
+    },
+    {
+      "n": "Fixer",
+      "c": "#0055ff"
+    },
+    {
+      "n": "Flora",
+      "c": "#da47ff"
+    },
+    {
+      "n": "Glowy",
+      "c": "#feffc5"
+    },
+    {
+      "n": "Gravy",
+      "c": "#55311f"
+    },
+    {
+      "n": "Green",
+      "c": "#5cff6a"
+    },
+    {
+      "n": "Gusty",
+      "c": "#c6e9ff"
+    },
+    {
+      "n": "Hadal",
+      "c": "#090788"
+    },
+    {
+      "n": "Hexed",
+      "c": "#a60000"
+    },
+    {
+      "n": "Holly",
+      "c": "#2c8a2a"
+    },
+    {
+      "n": "Honey",
+      "c": "#ffb433"
+    },
+    {
+      "n": "Jolly",
+      "c": "#105e13"
+    },
+    {
+      "n": "Lemon",
+      "c": "#ebff93"
+    },
+    {
+      "n": "Light",
+      "c": "#ffffff"
+    },
+    {
+      "n": "Lucid",
+      "c": "#a17cff"
+    },
+    {
+      "n": "Lumpy",
+      "c": "#a069ff"
+    },
+    {
+      "n": "Lunar",
+      "c": "#bda9ff"
+    },
+    {
+      "n": "Mango",
+      "c": "#ffb845"
+    },
+    {
+      "n": "Merry",
+      "c": "#16831a"
+    },
+    {
+      "n": "Midas",
+      "c": "#ff9a47"
+    },
+    {
+      "n": "Minty",
+      "c": "#80ffb9"
+    },
+    {
+      "n": "Mossy",
+      "c": "#5d876b"
+    },
+    {
+      "n": "Nutty",
+      "c": "#7a4e28"
+    },
+    {
+      "n": "Oscar",
+      "c": "#ab001a"
+    },
+    {
+      "n": "Prism",
+      "c": "#50c2ff"
+    },
+    {
+      "n": "Quiet",
+      "c": "#1c3847"
+    },
+    {
+      "n": "Relic",
+      "c": "#a59b75"
+    },
+    {
+      "n": "Royal",
+      "c": "#f3bc5d"
+    },
+    {
+      "n": "Rusty",
+      "c": "#8b5a2b"
+    },
+    {
+      "n": "Sandy",
+      "c": "#ffc3a1"
+    },
+    {
+      "n": "Santa",
+      "c": "#ac0404"
+    },
+    {
+      "n": "Shady",
+      "c": "#525252"
+    },
+    {
+      "n": "Sleet",
+      "c": "#434c6a"
+    },
+    {
+      "n": "Smurf",
+      "c": "#00a7ef"
+    },
+    {
+      "n": "Snowy",
+      "c": "#d5e8ff"
+    },
+    {
+      "n": "Solar",
+      "c": "#ffe175"
+    },
+    {
+      "n": "Spicy",
+      "c": "#470909"
+    },
+    {
+      "n": "Split",
+      "c": "#b09185"
+    },
+    {
+      "n": "Stone",
+      "c": "#595959"
+    },
+    {
+      "n": "Sweet",
+      "c": "#ffb0e1"
+    },
+    {
+      "n": "Synth",
+      "c": "#d5b7ff"
+    },
+    {
+      "n": "Terra",
+      "c": "#a3814a"
+    },
+    {
+      "n": "Terro",
+      "c": "#432a30"
+    },
+    {
+      "n": "Tidal",
+      "c": "#2fb6ff"
+    },
+    {
+      "n": "Toxic",
+      "c": "#6224c5"
+    },
+    {
+      "n": "Umbra",
+      "c": "#e89f00"
+    },
+    {
+      "n": "Vined",
+      "c": "#78ce7a"
+    },
+    {
+      "n": "Wired",
+      "c": "#ff5c25"
+    },
+    {
+      "n": "Wrath",
+      "c": "#00aa7f"
+    },
+    {
+      "n": "Blue",
+      "c": "#47a9ff"
+    },
+    {
+      "n": "Corn",
+      "c": "#dec84e"
+    },
+    {
+      "n": "Dune",
+      "c": "#c1a277"
+    },
+    {
+      "n": "Evil",
+      "c": "#300000"
+    },
+    {
+      "n": "Fury",
+      "c": "#ffe742"
+    },
+    {
+      "n": "Grim",
+      "c": "#60708c"
+    },
+    {
+      "n": "Husk",
+      "c": "#958573"
+    },
+    {
+      "n": "Idol",
+      "c": "#3effd8"
+    },
+    {
+      "n": "Lime",
+      "c": "#a8ff61"
+    },
+    {
+      "n": "Lost",
+      "c": "#a0ff83"
+    },
+    {
+      "n": "Mace",
+      "c": "#9e5dff"
+    },
+    {
+      "n": "Neon",
+      "c": "#ffe57e"
+    },
+    {
+      "n": "Nova",
+      "c": "#9378ff"
+    },
+    {
+      "n": "Part",
+      "c": "#cfcfcf"
+    },
+    {
+      "n": "Pink",
+      "c": "#ff67fc"
+    },
+    {
+      "n": "Rose",
+      "c": "#b32a2a"
+    },
+    {
+      "n": "Sour",
+      "c": "#9bff49"
+    },
+    {
+      "n": "Tiki",
+      "c": "#c47738"
+    },
+    {
+      "n": "Vile",
+      "c": "#356e0a"
+    },
+    {
+      "n": "Wisp",
+      "c": "#02e6ff"
+    },
+    {
+      "n": "Oak",
+      "c": "#765336"
+    },
+    {
+      "n": "Red",
+      "c": "#ff3442"
+    },
+    {
+      "n": "67",
+      "c": "#746a36"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+ruvector.db
+ruvector.db-*
+.swarm/
+.hive-mind/
+
+# local secrets + build output (never commit / never ship)
+.env
+bin/
+obj/
+
+# local runtime output & updater working files
+captures/
+settings/
+debug_reel_dump.txt
+custom/backups/
+custom/merge_conflicts/
+*.tmp
+*.bak
+*.log

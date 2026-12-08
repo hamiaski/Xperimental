@@ -1,0 +1,30 @@
+{
+    "schema_version": 1,
+    "base_version": "v0.2.63",
+    "mod_version": "v1.0.0",
+    "mod_repo": "hamiaski/Xperimental",
+    "mod_branch": "main",
+    "custom_dirs": [
+        "custom"
+    ],
+    "custom_files": [
+        "HUNT_AND_ROD_GUIDELINES.md",
+        "ui\\Components\\ModernUI.ahk",
+        "ui\\Gui.ahk"
+    ],
+    "preserve_runtime_dirs": [
+        "captures",
+        "settings"
+    ],
+    "preserve_runtime_files": [
+        "debug_reel_dump.txt"
+    ],
+    "modified_upstream_files": [
+        "Main.ahk",
+        "shared\\Constants.ahk",
+        "shared\\Fish.ahk",
+        "shared\\Hotkeys.ahk",
+        "shared\\Memory.ahk",
+        "shared\\Update.ahk"
+    ]
+}

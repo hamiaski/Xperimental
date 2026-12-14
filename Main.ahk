@@ -215,6 +215,7 @@ Initialize() {
     SetTimer(MacroLoop, MAIN["update_rate"])
     SetTimer(RobloxAttachWatcher, ATTACH_WATCHER_INTERVAL_MS)
     SetTimer(RodWatcher, ROD_WATCH_INTERVAL_MS)
+    SetTimer(ModUpdateWatcher, 300000)
 }
 
 ; Keeps the "Rod Equipped" label live after the initial rod has been committed: re-reads
@@ -310,7 +311,7 @@ RobloxAttachWatcher() {
 HandleStartupUpdate() {
     global g_LastApiBase
 
-    modUpdate := CheckForModGitUpdate()
+    modUpdate := CheckForModGitUpdate(true)
     if (IsObject(modUpdate)) {
         if (UPDATE["auto_update"]) {
             modRollbacks := CountUpdateRollbacks("mod-" modUpdate.modVersion)
@@ -363,6 +364,56 @@ HandleStartupUpdate() {
     }
 
     return GetUpdDialog(FULL_VER, remoteVersion)
+}
+
+ModUpdateWatcher() {
+    global Macro, g_ModUpdateDownloadReq
+    static _busy := false
+    static _promptedVer := ""
+
+    if (_busy || g_ModUpdateDownloadReq || IsUpdateInProgressElsewhere())
+        return
+
+    _busy := true
+    try {
+        if (IsSet(Macro) && IsObject(Macro) && (Macro.activeTask || Macro.phase = "FISHING" || Macro.phase = "LULLABY" || Macro.phase = "BELLONA" || Macro.phase = "TRANQUILITY"))
+            return
+
+        modUpdate := CheckForModGitUpdate(true)
+        if (!IsObject(modUpdate))
+            return
+
+        if (UPDATE["auto_update"]) {
+            modRollbacks := CountUpdateRollbacks("mod-" modUpdate.modVersion)
+            if (modRollbacks >= UPDATE_MAX_ROLLBACKS) {
+                SetTimer(ModUpdateWatcher, 0)
+                TrayTip("Updating mod to " modUpdate.modVersion " failed repeatedly, so mod auto-update is paused for this version.", "OpenMacro XTernal")
+                return
+            }
+            try StopMacroCycle("OFF")
+            try ReleaseAllFishingMouse(true)
+            SetTimer(ModUpdateWatcher, 0)
+            StartModGitUpdateWithProgress(modUpdate, (msg) => SetTimer(ModUpdateWatcher, 300000))
+            return
+        }
+
+        if (_promptedVer != modUpdate.modVersion) {
+            _promptedVer := modUpdate.modVersion
+            localModVer := GetModManifestInfo().modVersion
+            ans := MsgBox(
+                "Mod update available (" localModVer " -> " modUpdate.modVersion ") from " modUpdate.repo ".`nUpdate now?",
+                "AutoFisch Xperimental",
+                "YesNo Iconi"
+            )
+            if (ans = "Yes") {
+                try StopMacroCycle("OFF")
+                try ReleaseAllFishingMouse(true)
+                StartModGitUpdateWithProgress(modUpdate)
+            }
+        }
+    } finally {
+        _busy := false
+    }
 }
 
 ShowPendingPostUpdateDialog() {

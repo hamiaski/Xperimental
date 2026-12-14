@@ -2112,7 +2112,7 @@ class FishingController {
 
         error := fishPos - playerbarPos
         try RecordHuntTelemetryTick(ctx, fishPos, playerbarPos, playerbarWidth, playerbarVelocity, fishVelocity, fishPos, error, rawFishPos)
-        this.UpdateRuntimeInvertDetection(playerbarPos, playerbarVelocity, halfWidth, 1.0 - halfWidth, dtMs, nowTick)
+        this.UpdateRuntimeInvertDetection(playerbarPos, playerbarVelocity, halfWidth, 1.0 - halfWidth, dtMs, nowTick, ctx)
 
         ; Kraken / boss input-lock recovery only (fires only after >= 180ms genuine immobilization)
         if (Abs(playerbarVelocity) < 0.0002 && Abs(lockError) > 0.025) {
@@ -2292,22 +2292,44 @@ class FishingController {
         return playerbarPos.X
     }
 
-    UpdateRuntimeInvertDetection(playerbarPos, playerbarVelocity, minReachable, maxReachable, dtMs, nowTick) {
+    UpdateRuntimeInvertDetection(playerbarPos, playerbarVelocity, minReachable, maxReachable, dtMs, nowTick, ctx := "") {
         global Macro
         if (!this.autoDetectInvert)
             return
 
         physHold := (this.button = "RButton") ? Macro.isHoldingRight : Macro.isHolding
+
+        if (this.HasOwnProp("dangerReliefActive") && this.dangerReliefActive) {
+            this.invertWallStuckSince := 0
+            this.invertMismatchScore := Max(0, this.invertMismatchScore - 1)
+            this.prevBarVel := playerbarVelocity
+            this.prevPhysicalHolding := physHold
+            return
+        }
+
+        if (ctx && ctx.playerbar) {
+            chainsObj := FindChildByName(ctx.playerbar, "chains")
+            if (chainsObj && ReadGuiObjectVisible(chainsObj)) {
+                this.invertWallStuckSince := 0
+                this.invertMismatchScore := Max(0, this.invertMismatchScore - 1)
+                this.prevBarVel := playerbarVelocity
+                this.prevPhysicalHolding := physHold
+                return
+            }
+        }
+
         expectedDir := (physHold ? 1 : -1) * (this.runtimeInverted ? -1 : 1)
 
-        if (this.prevBarVel != "" && this.prevPhysicalHolding = physHold && dtMs >= 8 && dtMs <= 90) {
+        if (this.prevBarVel != "" && this.prevPhysicalHolding = physHold && dtMs >= 10 && dtMs <= 65) {
             awayFromWalls := (playerbarPos > minReachable + 0.025 && playerbarPos < maxReachable - 0.025)
             if (awayFromWalls) {
-                accel := playerbarVelocity - this.prevBarVel
-                if ((accel * expectedDir) < -0.0010)
-                    this.invertMismatchScore += 1
-                else if ((accel * expectedDir) > 0.0008)
-                    this.invertMismatchScore := Max(0, this.invertMismatchScore - 1)
+                if (Abs(playerbarVelocity) >= 0.0005) {
+                    accel := playerbarVelocity - this.prevBarVel
+                    if ((accel * expectedDir) < -0.0018)
+                        this.invertMismatchScore += 1
+                    else if ((accel * expectedDir) > 0.0010)
+                        this.invertMismatchScore := Max(0, this.invertMismatchScore - 1)
+                }
                 this.invertWallStuckSince := 0
             } else {
                 stuckLeft := (playerbarPos <= minReachable + 0.020 && expectedDir > 0 && playerbarVelocity <= 0.0005)
@@ -2315,7 +2337,7 @@ class FishingController {
                 if (stuckLeft || stuckRight) {
                     if (!this.invertWallStuckSince)
                         this.invertWallStuckSince := nowTick
-                    if ((nowTick - this.invertWallStuckSince) >= 220)
+                    if ((nowTick - this.invertWallStuckSince) >= 420)
                         this.invertMismatchScore += 2
                 } else {
                     this.invertWallStuckSince := 0
@@ -2323,7 +2345,7 @@ class FishingController {
             }
         }
 
-        if (this.invertMismatchScore >= 4 && (nowTick - this.lastInvertFlipAt) >= 450) {
+        if (this.invertMismatchScore >= 7 && (nowTick - this.lastInvertFlipAt) >= 450) {
             this.runtimeInverted := !this.runtimeInverted
             this.invertMismatchScore := 0
             this.invertWallStuckSince := 0

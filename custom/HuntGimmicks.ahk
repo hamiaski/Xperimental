@@ -106,15 +106,53 @@ GetHuntDangerPercent(ctx) {
     return (size && size.X >= 0.0) ? size.X : ""
 }
 
+GetTrackedFishNameLower() {
+    try {
+        st := GetCurrentCatchState()
+        if (IsObject(st) && st.HasOwnProp("fishName"))
+            return StrLower(Trim(st.fishName))
+    }
+    return ""
+}
+
 HandleHuntDangerRelief(controller, ctx) {
+    fishName := GetTrackedFishNameLower()
+    if (InStr(fishName, "krampus")) {
+        if (controller.HasOwnProp("dangerReliefActive"))
+            controller.dangerReliefActive := false
+        return false
+    }
+
+    if (controller.HasOwnProp("dangerReliefBlockedUntil") && A_TickCount < controller.dangerReliefBlockedUntil) {
+        if (controller.HasOwnProp("dangerReliefActive"))
+            controller.dangerReliefActive := false
+        return false
+    }
+
     dangerFill := GetHuntDangerPercent(ctx)
     if (dangerFill != "") {
-        if (dangerFill >= 0.58)
+        wasActive := (controller.HasOwnProp("dangerReliefActive") && controller.dangerReliefActive)
+        if (dangerFill >= 0.58) {
             controller.dangerReliefActive := true
-        else if (dangerFill <= 0.18)
+            if (!wasActive) {
+                controller.dangerReliefStartAt := A_TickCount
+                controller.dangerReliefStartFill := dangerFill
+            }
+        } else if (dangerFill <= 0.18) {
             controller.dangerReliefActive := false
+            controller.dangerReliefStartAt := 0
+            controller.dangerReliefBlockedUntil := 0
+        }
 
         if (controller.HasOwnProp("dangerReliefActive") && controller.dangerReliefActive) {
+            startAt := controller.HasOwnProp("dangerReliefStartAt") ? controller.dangerReliefStartAt : 0
+            startFill := controller.HasOwnProp("dangerReliefStartFill") ? controller.dangerReliefStartFill : dangerFill
+            if (startAt > 0 && (A_TickCount - startAt) >= 650 && dangerFill >= (startFill - 0.015)) {
+                controller.dangerReliefActive := false
+                controller.dangerReliefBlockedUntil := A_TickCount + 3500
+                return false
+            }
+
             rawFishPos := controller.GetRawFishPosition(ctx)
             playerbarPos := controller.GetPlayerbarPosition(ctx)
             if (rawFishPos != "" && playerbarPos != "") {
@@ -131,6 +169,8 @@ HandleHuntDangerRelief(controller, ctx) {
     } else {
         if (controller.HasOwnProp("dangerReliefActive"))
             controller.dangerReliefActive := false
+        controller.dangerReliefStartAt := 0
+        controller.dangerReliefBlockedUntil := 0
     }
     return false
 }
@@ -211,7 +251,8 @@ GetActiveHuntHazards(ctx) {
         "notecontainer", 1, "notes", 1, "presentcontainer", 1, "signcontainer", 1,
         "details", 1, "waterchargeindicator", 1, "danger", 1, "whirlpoolcontainer", 1,
         "lasercontainer", 1, "attackcontainer", 1, "arrowcontainer", 1, "wyverncontainer", 1,
-        "critcontainer", 1, "harpooncontainer", 1, "warningcontainer", 1
+        "critcontainer", 1, "harpooncontainer", 1, "warningcontainer", 1,
+        "hollyfrostcontainer", 1, "chargemeter", 1, "sandcastle", 1, "warning", 1
     )
     static skipConstraintClasses := Map(
         "Sound", 1, "UIStroke", 1, "UIGradient", 1, "UIScale", 1,
@@ -254,6 +295,8 @@ GetActiveHuntHazards(ctx) {
     isScreenScaleAtk := false
     arrowObj := 0
     laserContainer := 0
+    hasLaserSound := false
+    krampusWarningObj := 0
     scorch := 0
     whirlpoolContainer := 0
     darkreel := 0
@@ -282,6 +325,10 @@ GetActiveHuntHazards(ctx) {
             arrowObj := barChild
         else if (!laserContainer && bLower = "lasercontainer")
             laserContainer := barChild
+        else if (bLower = "lasersound")
+            hasLaserSound := true
+        else if (!krampusWarningObj && bLower = "warning")
+            krampusWarningObj := barChild
         else if (!scorch && bLower = "scorchmark")
             scorch := barChild
         else if (!whirlpoolContainer && bLower = "whirlpoolcontainer")
@@ -616,9 +663,12 @@ GetActiveHuntHazards(ctx) {
         })
     }
 
-    ; Wyvern aerial explosive projectile strike
+    ; Wyvern aerial explosive projectile strike (faster react for wide playerbars like Masterline)
     if (wyvern && ReadGuiObjectVisible(wyvern)) {
         nowWyvTick := A_TickCount
+        pbSize := (ctx && ctx.playerbar) ? ReadFrameSize(ctx.playerbar) : 0
+        pbW := (pbSize && pbSize.X > 0.01) ? pbSize.X : 0.40
+        wyvHoldMs := (pbW >= 0.36) ? 60 : 220
         for wChild in ReadChildren(wyvern) {
             if (skipConstraintClasses.Has(ReadClassName(wChild)) || !ReadGuiObjectVisible(wChild))
                 continue
@@ -636,11 +686,9 @@ GetActiveHuntHazards(ctx) {
                     continue
                 }
             } else {
-                ; Hold on the fish for the first 420ms of the 1000ms pre-dive warning,
-                ; leaving ~580ms + dive time to dodge cleanly without draining progress early.
                 if (!wyvFirstSeen.Has(wChild))
                     wyvFirstSeen[wChild] := nowWyvTick
-                if ((nowWyvTick - wyvFirstSeen[wChild]) < 420)
+                if ((nowWyvTick - wyvFirstSeen[wChild]) < wyvHoldMs)
                     continue
             }
             hb := ReadHazardRelBarBounds(wChild, barBounds, ReadFramePosition(wChild), ReadFrameSize(wChild), 0.15, isScreenScaleWyvern, toBarX, toBarW, true)
@@ -703,23 +751,37 @@ GetActiveHuntHazards(ctx) {
         }
     }
 
-    ; Helios laserContainer & ScorchMark
+    ; Helios laserContainer & ScorchMark (skip friendly rod progress lasers on non-Helios fish)
     if (laserContainer && ReadGuiObjectVisible(laserContainer)) {
-        for lChild in ReadChildren(laserContainer) {
-            lLower := StrLower(ReadInstanceName(lChild))
-            if ((lLower = "warning" || lLower = "laser") && ReadGuiObjectVisible(lChild)) {
-                pos := ReadFramePosition(lChild)
-                size := ReadFrameSize(lChild)
-                if (pos) {
-                    hb := ReadHazardRelBarBounds(lChild, barBounds, pos, size, 0.15)
-                    if (hb) {
-                        hazards.Push({
-                            type: "laser",
-                            left: Max(0.0, hb.left - 0.02),
-                            right: Min(1.0, hb.right + 0.02),
-                            center: hb.center,
-                            clearance: 0.01
-                        })
+        fishName := GetTrackedFishNameLower()
+        isHeliosBoss := (scorch != 0) || InStr(fishName, "helios") || InStr(fishName, "sunray") || InStr(fishName, "olympian") || InStr(fishName, "apollo")
+        hasKnownNonHeliosFish := (!isHeliosBoss && fishName != "" && fishName != "<none>" && fishName != "--")
+
+        if (!hasKnownNonHeliosFish) {
+            fishX := ""
+            if (!isHeliosBoss && ctx && ctx.fish) {
+                fishPosObj := ReadFramePosition(ctx.fish)
+                if (fishPosObj && fishPosObj.X != "")
+                    fishX := fishPosObj.X
+            }
+            for lChild in ReadChildren(laserContainer) {
+                lLower := StrLower(ReadInstanceName(lChild))
+                if ((lLower = "warning" || lLower = "laser") && ReadGuiObjectVisible(lChild)) {
+                    pos := ReadFramePosition(lChild)
+                    size := ReadFrameSize(lChild)
+                    if (pos) {
+                        hb := ReadHazardRelBarBounds(lChild, barBounds, pos, size, 0.15)
+                        if (hb) {
+                            if (!isHeliosBoss && hasLaserSound && fishX != "" && Abs(hb.center - fishX) <= 0.035)
+                                continue
+                            hazards.Push({
+                                type: "laser",
+                                left: Max(0.0, hb.left - 0.02),
+                                right: Min(1.0, hb.right + 0.02),
+                                center: hb.center,
+                                clearance: 0.01
+                            })
+                        }
                     }
                 }
             }
@@ -737,6 +799,24 @@ GetActiveHuntHazards(ctx) {
                     right: Min(1.0, hb.right + 0.01),
                     center: hb.center,
                     clearance: 0.01
+                })
+            }
+        }
+    }
+
+    ; Krampus Kraken warning (spawns on fish right before applying bar-shrinking chains)
+    if (krampusWarningObj && ReadGuiObjectVisible(krampusWarningObj)) {
+        pos := ReadFramePosition(krampusWarningObj)
+        size := ReadFrameSize(krampusWarningObj)
+        if (pos && size && size.X > 0.02 && size.X < 0.50 && (dangerObj != 0 || FindChildByName(krampusWarningObj, "exclamation") != 0)) {
+            hb := ReadHazardRelBarBounds(krampusWarningObj, barBounds, pos, size, 0.10, false, 0, 0, true)
+            if (hb) {
+                hazards.Push({
+                    type: "krampus_chain",
+                    left: Max(0.0, hb.left - 0.015),
+                    right: Min(1.0, hb.right + 0.015),
+                    center: hb.center,
+                    clearance: 0.018
                 })
             }
         }
@@ -881,10 +961,47 @@ HasActiveLethalZoneHazard(ctx) {
     return false
 }
 
+ResolveHollyfrostPresentTarget(ctx, fishCenter, halfWidth) {
+    if (!ctx || !ctx.bar)
+        return ""
+
+    hfContainer := FindChildByName(ctx.bar, "hollyfrostContainer")
+    if (!hfContainer || !ReadGuiObjectVisible(hfContainer))
+        return ""
+
+    bestTarget := ""
+    bestY := -999.0
+    spanFish := Max(0.02, halfWidth - 0.025)
+    spanPresent := Max(0.02, halfWidth - 0.030)
+
+    for hChild in ReadChildren(hfContainer) {
+        if (!ReadGuiObjectVisible(hChild))
+            continue
+        if (StrLower(ReadInstanceName(hChild)) != "presenticon")
+            continue
+
+        pos := ReadFramePosition(hChild)
+        if (!pos || pos.X = "" || pos.Y = "")
+            continue
+        if (pos.Y < -0.05 || pos.Y > 1.05 || pos.X <= 0.02 || pos.X >= 0.98)
+            continue
+
+        lowBound := Max(halfWidth, fishCenter - spanFish, pos.X - spanPresent)
+        highBound := Min(1.0 - halfWidth, fishCenter + spanFish, pos.X + spanPresent)
+        if (lowBound <= highBound && pos.Y > bestY) {
+            bestY := pos.Y
+            bestTarget := Max(lowBound, Min(highBound, (fishCenter * 0.55) + (pos.X * 0.45)))
+        }
+    }
+    return bestTarget
+}
+
 ResolveHuntSafeTarget(ctx, fishCenter, playerbarPos, halfWidth) {
     hazards := GetCachedHuntHazards(ctx)
-    if (hazards.Length = 0)
-        return fishCenter
+    if (hazards.Length = 0) {
+        presentTarget := ResolveHollyfrostPresentTarget(ctx, fishCenter, halfWidth)
+        return (presentTarget != "") ? presentTarget : fishCenter
+    }
 
     ; PRIORITY 0: PERSISTENT FULL-ZONE HAZARD LOCK (Skolopendra Darkreel Side Slam / Tsunami)
     for h in hazards {

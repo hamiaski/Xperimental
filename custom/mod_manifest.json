@@ -1,7 +1,7 @@
 {
     "schema_version": 1,
     "base_version": "v0.2.63",
-    "mod_version": "v1.0.0",
+    "mod_version": "v1.0.1",
     "mod_repo": "hamiaski/Xperimental",
     "mod_branch": "main",
     "custom_dirs": [

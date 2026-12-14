@@ -243,7 +243,7 @@ class HalibutController extends FishingController {
             if (!ReadGuiObjectVisible(child))
                 continue
             cName := StrLower(ReadInstanceName(child))
-            if (InStr(cName, "warning") || InStr(cName, "exclamation")) {
+            if (cName = "warningcontainer" || InStr(cName, "harpoon") || (InStr(cName, "exclamation") && !FindChildByName(ctx.bar, "danger"))) {
                 pos := ReadFramePosition(child)
                 if (pos && pos.X > 0.001 && pos.X < 0.999)
                     return pos.X
@@ -421,6 +421,7 @@ class DuskwireController extends FishingController {
 ; Compensates for low native control (0.12) and heavy bar inertia.
 class FallenController extends FishingController {
     Reset() {
+        this.lastBarAddr := 0
         super.Reset()
         for _, propName in ["lastPlayerbarPos", "lastFishPos", "pwmAccumulator"] {
             if (this.HasOwnProp(propName))
@@ -544,18 +545,49 @@ class FallenController extends FishingController {
 
 ; Oppressor Rod controller (Restricted Oppressor / Oppressor Rod):
 ; Handles projectile parry 1 & 2 lifecycle using RButton over Marker / LandingShadow.
+; Delegates smooth bar physics to FishingController while deciding cleanly between
+; safe dual fish+parry coverage and decisive edge-safe parry commits.
 class OppressorController extends FishingController {
     lastParryAt := 0
     parryCount := 0
     waveCooldownUntil := 0
     hasBounced := false
+    lastBarAddr := 0
+    prevProjY := -999.0
+    prevProjTick := 0
+    projVy := 0.0
+    parryCommitted := false
+    inactiveSince := 0
+    cachedParryState := ""
+    cachedParryBar := 0
+    cachedParryTick := 0
 
-    Reset() {
-        super.Reset()
+    ResetWaveTracking() {
         this.lastParryAt := 0
         this.parryCount := 0
         this.hasBounced := false
         this.waveCooldownUntil := 0
+        this.prevProjY := -999.0
+        this.prevProjTick := 0
+        this.projVy := 0.0
+        this.parryCommitted := false
+        this.inactiveSince := 0
+        this.cachedParryState := ""
+        this.cachedParryBar := 0
+        this.cachedParryTick := 0
+    }
+
+    ResetProjectileTracking() {
+        this.prevProjY := -999.0
+        this.prevProjTick := 0
+        this.projVy := 0.0
+    }
+
+    Reset() {
+        this.lastBarAddr := 0
+        super.Reset()
+        this.ResetWaveTracking()
+        this.lastBarAddr := 0
         for _, propName in ["lastPlayerbarPos", "pwmAccumulator"] {
             if (this.HasOwnProp(propName))
                 this.DeleteProp(propName)
@@ -573,6 +605,7 @@ class OppressorController extends FishingController {
         markerX := ""
         projX := ""
         projY := -999.0
+        hasMissVisual := false
 
         for child in ReadChildren(ctx.bar) {
             cVis := ReadGuiObjectVisible(child)
@@ -581,7 +614,9 @@ class OppressorController extends FishingController {
             cName := ReadInstanceName(child)
             cLower := StrLower(cName)
 
-            if (cName = "Marker") {
+            if (cName = "MissText" || cName = "Crack" || cName = "VoidSmoke") {
+                hasMissVisual := true
+            } else if (cName = "Marker") {
                 pos := ReadFramePosition(child)
                 if (pos && pos.X != "")
                     markerX := pos.X
@@ -604,7 +639,9 @@ class OppressorController extends FishingController {
                         continue
                     pName := ReadInstanceName(pChild)
 
-                    if (pName = "Marker") {
+                    if (pName = "MissText" || pName = "Crack" || pName = "VoidSmoke") {
+                        hasMissVisual := true
+                    } else if (pName = "Marker") {
                         pos := ReadFramePosition(pChild)
                         if (pos && pos.X != "")
                             markerX := pos.X
@@ -636,7 +673,9 @@ class OppressorController extends FishingController {
                     if (rChild = ctx.bar || !ReadGuiObjectVisible(rChild))
                         continue
                     rName := ReadInstanceName(rChild)
-                    if (rName = "Marker") {
+                    if (rName = "MissText" || rName = "Crack" || rName = "VoidSmoke") {
+                        hasMissVisual := true
+                    } else if (rName = "Marker") {
                         pos := ReadFramePosition(rChild)
                         if (pos && pos.X != "")
                             markerX := toBarX(pos.X)
@@ -655,6 +694,9 @@ class OppressorController extends FishingController {
             }
         }
 
+        if (markerX = "" && hasMissVisual)
+            return ""
+
         if (markerX != "" || projX != "") {
             targetX := (markerX != "") ? markerX : projX
             return {
@@ -667,15 +709,128 @@ class OppressorController extends FishingController {
         return ""
     }
 
+    GetTickParryState(ctx) {
+        if (!ctx || !ctx.bar)
+            return ""
+        now := A_TickCount
+        if (this.cachedParryBar = ctx.bar && (now - this.cachedParryTick) <= 12)
+            return this.cachedParryState
+
+        state := this.GetParryState(ctx)
+        this.cachedParryState := state
+        this.cachedParryBar := ctx.bar
+        this.cachedParryTick := now
+        return state
+    }
+
     GetFishPosition(ctx := "") {
         if (ctx = "")
             ctx := GetReelBarContext()
 
-        state := this.GetParryState(ctx)
-        if (state != "" && state.active && state.targetX != "" && state.targetX > 0.02)
-            return state.targetX
+        fishTarget := super.GetFishPosition(ctx)
+        if (HasActiveLethalZoneHazard(ctx) || IsStallingModeEnabled())
+            return fishTarget
 
-        return super.GetFishPosition(ctx)
+        state := this.GetTickParryState(ctx)
+        if (state = "" || !state.active || state.targetX = "" || state.targetX <= 0.02)
+            return fishTarget
+
+        barSize := (ctx && ctx.playerbar) ? ReadFrameSize(ctx.playerbar) : 0
+        playerbarWidth := (barSize && barSize.X > 0.01) ? barSize.X : 0.40
+        halfWidth := playerbarWidth / 2.0
+        minReachable := halfWidth
+        maxReachable := 1.0 - halfWidth
+        playerbarPos := this.GetPlayerbarPosition(ctx)
+
+        ; Case A: Almost finished and already holding the fish inside the bar.
+        if (fishTarget != "" && !this.parryCommitted && playerbarPos != "") {
+            progress := GetFishingCompletionPercent()
+            if (progress != "" && progress >= 90.0 && Abs(playerbarPos - fishTarget) <= (halfWidth * 0.92))
+                return fishTarget
+        }
+
+        ; Case B: Safe dual coverage of both fish and parry marker without edge flicker.
+        dualTarget := this.ComputeDualFishParryTarget(fishTarget, state.targetX, halfWidth, minReachable, maxReachable, this.parryCommitted, state.projY)
+        if (dualTarget != "") {
+            this.parryCommitted := false
+            return dualTarget
+        }
+
+        ; Case C: Commit decisively to an edge-safe parry position.
+        this.parryCommitted := true
+        return this.ComputeEdgeSafeParryTarget(state.targetX, fishTarget, halfWidth, minReachable, maxReachable)
+    }
+
+    ComputeDualFishParryTarget(fishX, parryX, halfWidth, minReachable, maxReachable, alreadyCommitted := false, projY := -999.0) {
+        if (fishX = "" || parryX = "")
+            return ""
+
+        ; Never twitch back toward fish once committed during the final slam descent.
+        if (alreadyCommitted && projY != -999.0 && projY > -16.0)
+            return ""
+
+        wallInset := Min(0.014, halfWidth * 0.08)
+        spanParry := Max(0.02, halfWidth - Min(0.045, halfWidth * 0.22))
+        spanFish := Max(0.02, halfWidth - Min(0.015, halfWidth * 0.08))
+
+        if (alreadyCommitted) {
+            spanParry := Max(0.02, spanParry - 0.015)
+            spanFish := Max(0.02, spanFish - 0.015)
+        }
+
+        lowBound := Max(minReachable + wallInset, fishX - spanFish, parryX - spanParry)
+        highBound := Min(maxReachable - wallInset, fishX + spanFish, parryX + spanParry)
+        if (lowBound > highBound)
+            return ""
+
+        preferred := (parryX * 0.55) + (fishX * 0.45)
+        return Max(lowBound, Min(highBound, preferred))
+    }
+
+    ComputeEdgeSafeParryTarget(parryX, fishX, halfWidth, minReachable, maxReachable) {
+        wallBuffer := Min(0.026, halfWidth * 0.14)
+        parryMargin := Min(0.035, halfWidth * 0.18)
+        innerMin := minReachable + wallBuffer
+        innerMax := maxReachable - wallBuffer
+
+        if (parryX < innerMin) {
+            maxValidLeft := Max(minReachable + 0.012, parryX + halfWidth - parryMargin)
+            return Min(innerMin, maxValidLeft)
+        }
+        if (parryX > innerMax) {
+            minValidRight := Min(maxReachable - 0.012, parryX - halfWidth + parryMargin)
+            return Max(innerMax, minValidRight)
+        }
+
+        if (fishX != "") {
+            pullOffset := Max(-halfWidth * 0.20, Min(halfWidth * 0.20, (fishX - parryX) * 0.20))
+            return Max(innerMin, Min(innerMax, parryX + pullOffset))
+        }
+        return parryX
+    }
+
+    PulseRightParry() {
+        try {
+            ApplyMouseButtonState("RButton", true, true)
+            Sleep(30)
+        } finally {
+            ApplyMouseButtonState("RButton", false, true)
+        }
+    }
+
+    UpdateProjectileVelocity(projY, now) {
+        if (projY = -999.0)
+            return
+
+        if (this.prevProjY != -999.0 && this.prevProjTick > 0) {
+            pDtSec := (now - this.prevProjTick) / 1000.0
+            if (pDtSec >= 0.005 && pDtSec <= 0.25) {
+                instVy := (projY - this.prevProjY) / pDtSec
+                this.projVy := (this.projVy = 0.0) ? instVy : (this.projVy * 0.35 + instVy * 0.65)
+            }
+        }
+        this.prevProjY := projY
+        this.prevProjTick := now
     }
 
     Update(ctx := "") {
@@ -686,6 +841,14 @@ class OppressorController extends FishingController {
             return
 
         now := A_TickCount
+        if (this.lastBarAddr != ctx.bar) {
+            this.ResetWaveTracking()
+            this.lastBarAddr := ctx.bar
+            for _, propName in ["lastPlayerbarPos", "pwmAccumulator"] {
+                if (this.HasOwnProp(propName))
+                    this.DeleteProp(propName)
+            }
+        }
 
         if (this.parryCount > 0 && this.lastParryAt > 0 && (now - this.lastParryAt > 2200)) {
             this.parryCount := 0
@@ -695,14 +858,36 @@ class OppressorController extends FishingController {
         }
 
         state := this.GetParryState(ctx)
-        playerbarPos := this.GetPlayerbarPosition(ctx)
+        this.cachedParryState := state
+        this.cachedParryBar := ctx.bar
+        this.cachedParryTick := now
 
-        if (state = "" || !state.active || state.targetX = "" || state.targetX <= 0.02 || playerbarPos = "") {
+        if (state = "" || !state.active || state.targetX = "" || state.targetX <= 0.02) {
+            this.ResetProjectileTracking()
+            this.parryCommitted := false
+            if (this.inactiveSince = 0)
+                this.inactiveSince := now
+            if (this.parryCount > 0 && (now - this.inactiveSince) >= 450) {
+                this.parryCount := 0
+                this.hasBounced := false
+            }
             super.Update(ctx)
             return
         }
 
-        try CheckHazardAutoSnapshot(ctx)
+        this.inactiveSince := 0
+        projY := state.projY
+        this.UpdateProjectileVelocity(projY, now)
+
+        ; Delegate bar movement to FishingController PID + pre-braking via GetFishPosition().
+        super.Update(ctx)
+
+        if (HasActiveLethalZoneHazard(ctx))
+            return
+
+        playerbarPos := this.GetPlayerbarPosition(ctx)
+        if (playerbarPos = "")
+            return
 
         barSize := (ctx && ctx.playerbar) ? ReadFrameSize(ctx.playerbar) : 0
         playerbarWidth := (barSize && barSize.X > 0.01) ? barSize.X : 0.40
@@ -710,48 +895,7 @@ class OppressorController extends FishingController {
         minReachable := halfWidth
         maxReachable := 1.0 - halfWidth
 
-        if (!this.HasOwnProp("lastPlayerbarPos"))
-            this.lastPlayerbarPos := playerbarPos
-        playerbarVelocity := playerbarPos - this.lastPlayerbarPos
-        this.lastPlayerbarPos := playerbarPos
-
-        clampedTarget := Max(minReachable, Min(maxReachable, state.targetX))
-        error := clampedTarget - playerbarPos
-        barSpeed := Abs(playerbarVelocity)
-        approaching := (error * playerbarVelocity) > 0
-        brakeDist := barSpeed * 6.5
-
-        try RecordHuntTelemetryTick(ctx, state.targetX, playerbarPos, playerbarWidth, playerbarVelocity, 0.0, clampedTarget, error)
-
-        if (approaching && barSpeed > 0.003 && brakeDist >= Abs(error) && Abs(error) <= halfWidth * 0.45) {
-            if (error > 0)
-                this.Release()
-            else
-                this.Hold()
-        } else if (clampedTarget <= minReachable + 0.015 && playerbarPos <= minReachable + 0.025) {
-            this.Release()
-        } else if (clampedTarget >= maxReachable - 0.015 && playerbarPos >= maxReachable - 0.025) {
-            this.Hold()
-        } else if (Abs(error) > halfWidth * 0.18) {
-            if (error > 0)
-                this.Hold()
-            else
-                this.Release()
-        } else {
-            neutralDuty := 0.50
-            targetDuty := Max(0.0, Min(1.0, neutralDuty + (error * 5.0) - (playerbarVelocity * 15.0)))
-            if (!this.HasOwnProp("pwmAccumulator"))
-                this.pwmAccumulator := 0.0
-            this.pwmAccumulator += targetDuty
-            if (this.pwmAccumulator >= 1.0) {
-                this.pwmAccumulator -= 1.0
-                this.Hold()
-            } else {
-                this.Release()
-            }
-        }
-
-        barAligned := (Abs(playerbarPos - state.targetX) <= (halfWidth * 0.75))
+        barAligned := (Abs(playerbarPos - state.targetX) <= Max(0.02, halfWidth - 0.012))
         if (!barAligned) {
             if (state.targetX >= (maxReachable - 0.04) && playerbarPos >= (maxReachable - 0.08))
                 barAligned := true
@@ -760,35 +904,30 @@ class OppressorController extends FishingController {
         }
 
         elapsed := (this.lastParryAt == 0) ? 999999 : (now - this.lastParryAt)
-        projY := state.projY
-
         if (this.parryCount == 1) {
-            if (projY != -999.0 && projY <= -10.0)
-                this.hasBounced := true
-            else if (elapsed >= 500)
+            if ((projY != -999.0 && projY <= -10.0) || elapsed >= 480)
                 this.hasBounced := true
         }
 
+        isDescendingOrApex := (this.projVy >= -15.0)
+        isImpactAltitude := (projY != -999.0 && isDescendingOrApex && projY >= -7.5 && projY <= 2.0)
+
         if (this.parryCount == 0) {
-            isImpactAltitude := (projY != -999.0 && projY >= -8.0 && projY <= 2.0)
             if (barAligned && isImpactAltitude && elapsed > 300) {
                 this.lastParryAt := now
                 this.parryCount := 1
                 this.hasBounced := false
-                ApplyMouseButtonState("RButton", true, true)
-                Sleep(35)
-                ApplyMouseButtonState("RButton", false, true)
+                this.parryCommitted := false
+                this.PulseRightParry()
             }
         } else if (this.parryCount == 1) {
-            isImpactAltitude := (projY != -999.0 && projY >= -8.0 && projY <= 2.0)
-            if (barAligned && this.hasBounced && isImpactAltitude && elapsed >= 450) {
+            if (barAligned && this.hasBounced && isImpactAltitude && elapsed >= 420) {
                 this.lastParryAt := now
                 this.parryCount := 0
                 this.hasBounced := false
+                this.parryCommitted := false
                 this.waveCooldownUntil := now + 1200
-                ApplyMouseButtonState("RButton", true, true)
-                Sleep(35)
-                ApplyMouseButtonState("RButton", false, true)
+                this.PulseRightParry()
             }
         }
     }
@@ -1544,6 +1683,8 @@ class EidolonController extends FishingController {
 ; Composes all supported rod sub-controllers and activates whichever passive
 ; minigame UI appears in memory during each 5-minute passive rotation.
 class MasterlineController extends FishingController {
+    lastBarAddr := 0
+
     __New() {
         super.__New("LButton")
         this.autoDetectInvert := true
@@ -1578,6 +1719,7 @@ class MasterlineController extends FishingController {
     }
 
     Reset() {
+        this.lastBarAddr := 0
         super.Reset()
         for sub in this.subControllers {
             try sub.Reset()
@@ -1633,6 +1775,14 @@ class MasterlineController extends FishingController {
             ctx := GetReelBarContext()
         if (!ctx || !ctx.bar)
             return
+
+        if (this.lastBarAddr != ctx.bar) {
+            this.lastBarAddr := ctx.bar
+            this.runtimeInverted := false
+            this.invertMismatchScore := 0
+            this.invertWallStuckSince := 0
+            this.prevBarVel := ""
+        }
 
         try this.stellarwave.AnswerZodiacWheel(ctx.bar)
         try this.blackFairy.UpdateSoulJudgement(ctx)
